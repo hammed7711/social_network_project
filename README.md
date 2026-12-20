@@ -1,2 +1,11 @@
-# social_network_project
-Social Network Analysis and supervised link prediction on the SNAP ego-Facebook network (4,039 nodes, 88,234 edges). Uses NetworkX for SNA (degree distribution, centrality, communities, special-graph comparison) and scikit-learn for ML (before vs. after SNA features), with full evaluation and feature-importance insights.
+Project Description (GitHub README)
+Introduction to Social Networks — Final Project: Supervised Link Prediction on the SNAP ego-Facebook Network
+
+This project applies Social Network Analysis (SNA) and Machine Learning (ML) to the SNAP ego-Facebook combined network (facebook_combined.txt), an undirected edge list of 4,039 nodes and 88,234 friendship edges. The goal is to characterize the network structure and measure how much network-derived features improve link prediction performance compared to non-network features alone.
+
+Part A — Social Network Analysis. The notebook loads the edge list with pandas and builds an undirected networkx graph. It computes basic statistics (nodes, edges, average degree 43.69, median degree 25, density 0.0108, diameter 8, average shortest path 3.69), verifies data quality (no self-loops or duplicate edges), and confirms full connectivity (one connected component). It analyzes the degree distribution (power-law, heavy-tailed) and identifies the top-5 hub nodes (107: 1045, 1684: 792, 1912: 755, 3437: 547, 0: 347). It also presents graph and matrix representations (edge list, adjacency list, sparse/dense adjacency matrix) and compares the Facebook network against three canonical random-graph models with the same N and E: Erdős–Rényi, Watts–Strogatz, and Barabási–Albert. The comparison shows that Facebook is both small-world (high clustering, like WS) and scale-free (heavy-tailed degree distribution, like BA).
+
+Part B — Machine Learning. The notebook frames supervised link prediction (predicting whether an edge exists between two nodes). It builds two feature sets: Before SNA (non-network features only) and After SNA (non-network features plus network features such as degree, common neighbors, Jaccard, Adamic-Adar, preferential attachment, and community ID). It compares at least two models, uses a fair train/test split, and reports accuracy, precision, recall, F1, and ROC-AUC. Feature-importance analysis explains which network features matter most and what they reveal about relationships in the network.
+
+Tools: Python 3.11, NetworkX 3.6.1, pandas, NumPy, scikit-learn, Matplotlib, SciPy. How to run: place facebook_combined.txt next to the notebook and run all cells (about 3–5 minutes). Structure: Part A (network analysis) → Part B (ML, before vs. after SNA) → B6 insights.
+
